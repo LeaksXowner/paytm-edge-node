@@ -16,13 +16,13 @@ const CHROME_HEADERS = {
   'Sec-Fetch-Site': 'cross-site'
 };
 
-// Fast non-blocking egress IP lookup (1.2s timeout)
+// Fast non-blocking egress IP lookup (650ms timeout)
 async function getEgressIps() {
   let ipv4 = 'N/A';
   let ipv6 = 'N/A';
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 1200);
+    const timer = setTimeout(() => controller.abort(), 650);
     const [v4Res, v6Res] = await Promise.allSettled([
       fetch('https://api.ipify.org?format=json', { signal: controller.signal }).then(r => r.json()),
       fetch('https://api64.ipify.org?format=json', { signal: controller.signal }).then(r => r.json())
